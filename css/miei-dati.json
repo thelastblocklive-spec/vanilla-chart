@@ -1,0 +1,21 @@
+{
+  "email": "caspiantrader89@gmail.com",
+  "creato": "Sun, 27 Dec 2026 19:21:37 GMT",
+  "ultimoAccesso": "Sun, 27 Dec 2026 19:35:04 GMT",
+  "scelte": {
+    "quando": {
+      "seconds": 1798399298,
+      "nanoseconds": 941000000
+    },
+    "termini": true,
+    "maggiorenne": true,
+    "marketing": true,
+    "versione": "2026-12-27"
+  },
+  "campoBase": {
+    "quando": {
+      "seconds": 1798399606,
+      "nanoseconds": 897000000
+    }
+  }
+}

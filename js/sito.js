@@ -7,8 +7,8 @@ const C=[['La tua postazione.','Scorri per smontarla pezzo per pezzo.'],['Prima 
 let last=-1;
 function draw(){
  if(!document.getElementById('home').classList.contains('on'))return;
- const r=document.getElementById('t1').getBoundingClientRect(),a=still.matches?0:Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),b=Math.min(1,a*2.2),step=Math.min(4,a*5|0);
- rig.style.transform=`rotateX(${b*52}deg) rotateZ(${-b*32}deg) scale(${1-b*.3})`;
+ const r=document.getElementById('t1').getBoundingClientRect(),a=still.matches?0:Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),b=Math.min(1,a*2.2),step=Math.min(2,a*2.5|0); // si ferma su "Poi il piano"
+ rig.style.transform=`translateY(${b*24}%) rotateX(${b*52}deg) rotateZ(${-b*32}deg) scale(${1-b*.3})`;
  P.forEach((e,i)=>{const on=!step||step===i+1;e.style.transform=`translate3d(${(i%2?1:-1)*b*7}%,${(i<2?-1:1)*b*9}%,${b*[30,100,170,240][i]+(step===i+1?70:0)}px)`;e.style.opacity=on?1:.35;e.style.transition='opacity .3s'});
  if(step!==last){last=step;cap.innerHTML=`<h3>${C[step][0]}</h3><p>${C[step][1]}</p>`}
 }

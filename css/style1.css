@@ -71,3 +71,5 @@ footer button{background:none;border:0;color:inherit;font:inherit;text-decoratio
 #cb[hidden],#cbp[hidden]{display:none}#cb a{text-decoration:underline}#cbx{position:absolute;top:8px;right:10px;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
 #cb .r{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:14px}#cb .r button{flex:1;min-width:130px;padding:11px;border-radius:10px;border:1px solid #c795ff;background:#8234e6;color:#fff;font:600 .85rem Sora,sans-serif;cursor:pointer}
 #cb label{display:flex;gap:10px;align-items:flex-start}#cb input{width:auto;margin-top:5px;accent-color:#a855f7}
+/* home: la scena fissata finisce su "Poi il piano" */
+@media(prefers-reduced-motion:no-preference){#t1{height:250vh}}
