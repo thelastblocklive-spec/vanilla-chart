@@ -31,13 +31,14 @@ function mostra(i,play){
     f.title=t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
     schermo.replaceChildren(f);
   }else{
-    const b=document.createElement('button');b.type='button';b.innerHTML=copertina(n);b.setAttribute('aria-label','Guarda la lezione '+(n+1)+': '+t);b.onclick=()=>mostra(n,true);
+    const b=document.createElement('button');b.type='button';b.innerHTML=copertina(n);b.setAttribute('aria-label','Guarda la lezione '+(n+1)+': '+t);b.onclick=()=>{if(window.vcIscritto)return mostra(n,true);
+      const d=document.createElement('div');d.style.cssText='height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:12px';d.innerHTML='<strong>Per guardare questo video devi prima acquistare il corso</strong><a class="btn" style="margin:0;padding:10px 22px" href="#offerta">Acquista a 0 €</a>';d.querySelector('a').onclick=e=>{e.preventDefault();g('offerta').scrollIntoView()};schermo.replaceChildren(d)};
     schermo.replaceChildren(b);
   }
 }
 lez.forEach((b,i)=>b.onclick=()=>mostra(i));
 g('prec').onclick=()=>mostra(n-1);g('succ').onclick=()=>mostra(n+1);
 // uscendo dalla pagina il video si ferma
-addEventListener('hashchange',()=>{if(location.hash!=='#campo-base'&&attivo){attivo=false;mostra(n)}});
+addEventListener('hashchange',()=>{if(location.hash!=='#campo-base'){attivo=false;mostra(n)}});
 mostra(0);
 })();

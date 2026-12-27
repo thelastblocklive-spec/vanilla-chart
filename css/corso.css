@@ -17,3 +17,8 @@
 .lez li{margin:0;padding:0;border:0}.lez li button{display:flex;gap:14px;width:100%;text-align:left;padding:14px 16px;background:none;border:0;border-bottom:1px solid #ffffff14;color:#cfc8e6;font:400 .88rem Sora,sans-serif;cursor:pointer}
 .lez li button:hover{background:#ffffff0a}.lez li button[aria-current]{background:#8234e633;color:#fff;box-shadow:inset 3px 0 #a855f7}.lez b{color:#a855f7}
 @media(max-width:800px){.lez{grid-template-columns:minmax(0,1fr)}.lez ol{max-height:380px}}
+
+/* account e iscrizione */
+#account form p,#account .card p{margin:12px 0}
+#account a:not(.card):not(.btn){color:#c795ff;text-decoration:underline}
+#account button:not(.btn){background:none;border:0;padding:4px 0;color:#c795ff;font:inherit;cursor:pointer;text-decoration:underline}
