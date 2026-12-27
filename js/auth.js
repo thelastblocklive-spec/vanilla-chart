@@ -4,18 +4,27 @@ if(!window.firebase){msg.textContent='Accesso non disponibile, ricarica la pagin
 firebase.initializeApp({apiKey:'AIzaSyCHA5VcWvygE4DNWh7xJ_RRGtQO0Yqlxok',authDomain:'vanillacom.firebaseapp.com',projectId:'vanillacom'});
 const auth=firebase.auth(),db=firebase.firestore();
 const corsoDoc=u=>db.doc('iscrizioni/'+u.uid+'/corsi/campo-base'),cm=g('compra-msg');
-function possiede(si){window.vcIscritto=si;g('offerta').hidden=g('mio-base').hidden=false;g('offerta').hidden=si;g('mio-base').hidden=!si;g('vuoto').hidden=si}
+function possiede(si){window.vcIscritto=si;g('offerta').hidden=g('mio-base').hidden=false;g('offerta').hidden=si;g('mio-base').hidden=!si;g('vuoto').hidden=si;if(!si)g('grazie').hidden=true}
 auth.languageCode='it';
 const TESTI={'auth/invalid-credential':'Email o password non corrette.','auth/email-already-in-use':'Questa email è già iscritta: premi Accedi.','auth/weak-password':'Password troppo debole.','auth/too-many-requests':'Troppi tentativi: aspetta un po’ e riprova.'};
 const errore=e=>msg.textContent=TESTI[e.code]||'Non riuscito ('+e.code+').';
 const vista=async u=>{const ok=!!u&&u.emailVerified;possiede(false);cm.textContent='';box.hidden=ok;g('miei').hidden=g('esci').hidden=!ok;g('chi').textContent=ok?u.email:'';g('nav-acc').textContent=ok?'I miei corsi':'Accedi';
-  if(ok)try{await u.getIdToken(true);possiede((await corsoDoc(u).get()).exists)}catch(x){cm.textContent='Non riesco a leggere i tuoi corsi ('+x.code+').'}
+  if(ok)try{await u.getIdToken(true);possiede((await corsoDoc(u).get()).exists);
+    // chi aveva iniziato l'ordine prima di accedere torna al riepilogo
+    if(sessionStorage.getItem('vc_ordine')){sessionStorage.removeItem('vc_ordine');if(!window.vcIscritto){riepilogo(true);location.hash='campo-base'}}}catch(x){cm.textContent='Non riesco a leggere i tuoi corsi ('+x.code+').'}
 };
-g('compra').onclick=async()=>{
+// mini checkout: riepilogo, conferma, ringraziamento
+const riepilogo=si=>{g('riepilogo').hidden=!si;g('compra').hidden=si};
+g('compra').onclick=()=>{cm.textContent='';riepilogo(true)};
+g('annulla').onclick=()=>riepilogo(false);
+g('conferma').onclick=async()=>{
   const u=auth.currentUser;
-  if(!u||!u.emailVerified){location.hash='account';return}
-  try{await corsoDoc(u).set({quando:firebase.firestore.FieldValue.serverTimestamp()});possiede(true)}catch(x){cm.textContent='Non riuscito ('+x.code+').'}
+  if(!u||!u.emailVerified){sessionStorage.setItem('vc_ordine','1');location.hash='account';return}
+  g('conferma').disabled=true;cm.textContent='Attendi…';
+  try{await corsoDoc(u).set({quando:firebase.firestore.FieldValue.serverTimestamp()});cm.textContent='';riepilogo(false);possiede(true);g('grazie').hidden=false}catch(x){cm.textContent='Non riuscito ('+x.code+').'}
+  g('conferma').disabled=false;
 };
+g('inizia').onclick=()=>{g('grazie').hidden=true;document.querySelector('.lez [data-v]').click();g('corso').scrollIntoView()};
 auth.onAuthStateChanged(vista);
 const verifica='Controlla la tua email, apri il link di conferma e poi premi Accedi.';
 let nuovo=false;

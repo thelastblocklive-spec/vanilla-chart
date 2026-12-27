@@ -25,5 +25,11 @@
 
 /* riquadro di accesso: titolo, pulsante e link allineati */
 #account h2{font-size:2.4rem}
-#account .btn{font:600 1rem Sora,sans-serif;color:#fff;width:100%;cursor:pointer}
+#account form .btn{font:600 1rem Sora,sans-serif;color:#fff;width:100%;cursor:pointer}
 #account form button:not(.btn):not([hidden]){display:block;width:100%;text-align:center;margin-top:12px}
+
+/* mini checkout */
+#offerta .btn,#grazie .btn{font:600 1rem Sora,sans-serif;color:#fff;cursor:pointer}
+#offerta .btn[hidden]{display:none}
+#riepilogo{margin-top:20px}#riepilogo p{margin:8px 0}
+#annulla{background:none;border:0;padding:0;color:#c795ff;font:inherit;text-decoration:underline;cursor:pointer}
