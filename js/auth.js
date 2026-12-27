@@ -6,7 +6,7 @@ const auth=firebase.auth(),db=firebase.firestore();
 const corsoDoc=u=>db.doc('iscrizioni/'+u.uid+'/corsi/campo-base'),cm=g('compra-msg');
 function possiede(si){window.vcIscritto=si;g('offerta').hidden=g('mio-base').hidden=false;g('offerta').hidden=si;g('mio-base').hidden=!si;g('vuoto').hidden=si}
 auth.languageCode='it';
-const TESTI={'auth/invalid-credential':'Email o password non corrette.','auth/email-already-in-use':'Questa email è già iscritta: premi Accedi.','auth/weak-password':'Password troppo debole.','auth/too-many-requests':'Troppi tentativi, riprova più tardi.'};
+const TESTI={'auth/invalid-credential':'Email o password non corrette.','auth/email-already-in-use':'Questa email è già iscritta: premi Accedi.','auth/weak-password':'Password troppo debole.','auth/too-many-requests':'Troppi tentativi: aspetta un po’ e riprova.'};
 const errore=e=>msg.textContent=TESTI[e.code]||'Non riuscito ('+e.code+').';
 const vista=async u=>{const ok=!!u&&u.emailVerified;possiede(false);cm.textContent='';box.hidden=ok;g('miei').hidden=g('esci').hidden=!ok;g('chi').textContent=ok?u.email:'';g('nav-acc').textContent=ok?'I miei corsi':'Accedi';
   if(ok)try{await u.getIdToken(true);possiede((await corsoDoc(u).get()).exists)}catch(x){cm.textContent='Non riesco a leggere i tuoi corsi ('+x.code+').'}
@@ -35,7 +35,10 @@ f.onsubmit=async e=>{
   try{
     if(nuovo){const {user}=await auth.createUserWithEmailAndPassword(f.email.value,f.password.value);await salva(user,f.marketing.checked);await user.sendEmailVerification();g('registra').onclick();msg.textContent=verifica}
     else{const {user}=await auth.signInWithEmailAndPassword(f.email.value,f.password.value);
-      if(user.emailVerified){msg.textContent='';f.password.value='';vista(user)}else{await user.sendEmailVerification();msg.textContent=verifica}}
+      if(user.emailVerified){msg.textContent='';f.password.value='';vista(user)}else{
+        try{await user.sendEmailVerification();msg.textContent=verifica}
+        catch(x){if(x.code!=='auth/too-many-requests')throw x;msg.textContent='Email non ancora confermata. Apri il link che ti abbiamo già inviato (guarda anche nello spam), poi premi Accedi.'}
+      }}
   }catch(x){errore(x)}
   g('entra').disabled=false;
 };
