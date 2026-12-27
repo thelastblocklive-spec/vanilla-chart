@@ -8,7 +8,17 @@ function possiede(si){window.vcIscritto=si;g('offerta').hidden=g('mio-base').hid
 auth.languageCode='it';
 const TESTI={'auth/invalid-credential':'Email o password non corrette.','auth/email-already-in-use':'Questa email è già iscritta: premi Accedi.','auth/weak-password':'Password troppo debole.','auth/too-many-requests':'Troppi tentativi: aspetta un po’ e riprova.'};
 const errore=e=>msg.textContent=TESTI[e.code]||'Non riuscito ('+e.code+').';
-const vista=async u=>{const ok=!!u&&u.emailVerified;possiede(false);cm.textContent='';box.hidden=ok;g('miei').hidden=g('esci').hidden=!ok;g('chi').textContent=ok?u.email:'';g('nav-acc').textContent=ok?'I miei corsi':'Accedi';
+// icona profilo: senza accesso porta al login, con l'accesso apre il menu
+const ic=g('nav-acc'),menu=g('menu-acc');
+const apri=si=>{menu.hidden=!si;ic.setAttribute('aria-expanded',si)};
+function icona(ok){ic.classList.toggle('dentro',ok);ic.title=ok?'Il tuo profilo':'Accedi';ic.setAttribute('aria-label',ic.title);apri(false);if(!ok)ic.removeAttribute('aria-expanded')}
+ic.onclick=e=>{if(!ic.classList.contains('dentro'))return;e.preventDefault();apri(menu.hidden)};
+g('menu-corsi').onclick=()=>apri(false);
+g('menu-esci').onclick=()=>g('esci').click();
+document.addEventListener('click',e=>{if(!ic.contains(e.target)&&!menu.contains(e.target))apri(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')apri(false)});
+addEventListener('hashchange',()=>apri(false));
+const vista=async u=>{const ok=!!u&&u.emailVerified;possiede(false);cm.textContent='';box.hidden=ok;g('miei').hidden=g('esci').hidden=!ok;g('chi').textContent=ok?u.email:'';icona(ok);
   if(ok)try{await u.getIdToken(true);possiede((await corsoDoc(u).get()).exists);
     // chi aveva iniziato l'ordine prima di accedere torna al riepilogo
     if(sessionStorage.getItem('vc_ordine')){sessionStorage.removeItem('vc_ordine');if(!window.vcIscritto){riepilogo(true);location.hash='campo-base'}}}catch(x){cm.textContent='Non riesco a leggere i tuoi corsi ('+x.code+').'}

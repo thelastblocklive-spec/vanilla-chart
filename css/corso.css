@@ -33,3 +33,11 @@
 #offerta .btn[hidden]{display:none}
 #riepilogo{margin-top:20px}#riepilogo p{margin:8px 0}
 #annulla{background:none;border:0;padding:0;color:#c795ff;font:inherit;text-decoration:underline;cursor:pointer}
+
+/* icona profilo e menu */
+nav #nav-acc{position:sticky;right:0;flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff33;background:#120c26;color:#f4f1ff}
+nav #nav-acc.dentro{border-color:#a855f7;background:linear-gradient(90deg,#4b17a8,#8e2cf0)}
+#menu-acc{position:fixed;z-index:15;top:calc(env(safe-area-inset-top,0px) + 62px);right:5vw;min-width:190px;padding:8px;background:#171029;border:1px solid #a855f7;border-radius:14px;box-shadow:0 20px 50px #000c}
+#menu-acc[hidden]{display:none}
+#menu-acc a,#menu-acc button{display:block;width:100%;text-align:left;padding:10px 14px;border:0;border-radius:8px;background:none;color:#f4f1ff;font:400 .9rem Sora,sans-serif;cursor:pointer}
+#menu-acc a:hover,#menu-acc button:hover{background:#8234e633}
