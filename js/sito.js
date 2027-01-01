@@ -30,7 +30,4 @@ function prog3(){const r=document.getElementById('t3').getBoundingClientRect();r
 const fs=document.getElementById('fs'),ch=$('#chips button');let cat='Tutte';
 function faq(){const q=fs.value.trim().toLowerCase();let tot=0;$('.fl section').forEach(x=>{let n=0;x.querySelectorAll('details').forEach(d=>{const ok=(cat==='Tutte'||x.dataset.g===cat)&&(x.dataset.g+' '+d.textContent).toLowerCase().includes(q);d.hidden=!ok;n+=ok});x.hidden=!n;tot+=n});document.getElementById('none').hidden=tot>0}
 if(fs){fs.oninput=faq;ch.forEach(b=>b.onclick=()=>{cat=b.textContent;ch.forEach(o=>o.setAttribute('aria-pressed',o===b));faq()})}
-const I=$('#calc input'),O=document.querySelector('output');
-function calc(){const[c,r,s]=I.map(i=>+i.value);O.textContent=c>0&&r>0&&s>0?'Posizione: '+(c*r/s).toLocaleString('it-IT',{maximumFractionDigits:0})+' €, rischio '+(c*r/100).toLocaleString('it-IT')+' €':'Inserisci tre valori maggiori di zero'}
-if(O){I.forEach(i=>i.oninput=calc);calc()}
 addEventListener('hashchange',draw3);addEventListener('scroll',draw3,{passive:true});addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw();draw3();
